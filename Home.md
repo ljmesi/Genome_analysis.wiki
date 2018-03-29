@@ -57,19 +57,19 @@ What types of data will you be handling? How much space do you need in order to 
    1. Preprocessing of 100 bp paired end Illumina HiSeq 2500 reads 
    2. Assembly of the transcriptome (Trinity) (Data-analysis /w Rockhopper is mentioned in the paper)
 
-8. ​
+   ​
 
    ​	
 
    ​
 
-9. Alignment of the reads from transcriptome to the genome
+8. Alignment of the reads from transcriptome to the genome
 
-10. Comparison of transcriptome in rich medium and in human serum
+9. Comparison of transcriptome in rich medium and in human serum
 
-11. Tn-seq
+10. Tn-seq
 
-12. Gene Annotation
+11. Gene Annotation
 
 ### Data organization
 
