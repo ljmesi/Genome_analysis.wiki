@@ -22,27 +22,37 @@ What types of data will you be handling? How much space do you need in order to 
 
    Canu for PacBio/MinION reads 
 
+   ​
+
 2. Reads preprocessing for removing low quality base-calls and adapters
 
-   Trimmomatic (50 min/file) for Illumina reads
+   Trimmomatic (50 min/file) for Illumina reads (For only one reads set)
 
 3. Genome sequencing - DNA assembly
 
-   1. Short Illumina reads (Spades 2h/Canu 4,5 h)
-   2. Long PacBio RSII & NanoPore (MinION) reads (Spades 2h/Canu 4,5 h)
+   Long PacBio RSII reads (Canu 4,5 h) are assembled. 
 
-4. Assembly evaluation (Quast 15 min/MUMmerplot 5 min/BCFtools 90 min)
+4. Assembly evaluation (Quast 15 min(/MUMmerplot 5 min/BCFtools 90 min))
 
-5. ​
+   The assembled contigs are corrected by aligning short Illumina reads (BWA).
 
-6. Alignment of the reads from transcriptome to the genome
+5. Aligning the remaining (only chromosomal?) non-overlapping contigs (BLAST) to NCBI Genbank database to determine eventual order of the contigs based on similar organism's genome.
 
-7. Comparison of transcriptome in rich medium and in human serum
+6. Assembly of Illumina reads together with NanoPore (MinION) (SPAdes  assembler 2h)
 
-8. Tn-seq
+   ​	(Note: 1 kmer size, don't use --careful option and error correction)
 
-6. Gene Annotation
+   ​
+
+   ​
+
+7. Alignment of the reads from transcriptome to the genome
+
+8. Comparison of transcriptome in rich medium and in human serum
+
+9. Tn-seq
+
+10. Gene Annotation
 
 ### Data organization
-
 
