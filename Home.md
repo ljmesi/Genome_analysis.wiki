@@ -22,8 +22,6 @@ What types of data will you be handling? How much space do you need in order to 
 
    Canu for PacBio/MinION reads 
 
-   ​
-
 2. Reads preprocessing for removing low quality base-calls and adapters
 
    Trimmomatic (50 min/file) for Illumina reads (For only one reads set)
