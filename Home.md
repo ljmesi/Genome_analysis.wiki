@@ -8,11 +8,7 @@ Here will be some details.
 
 ### Execution
 
-What type of analyses will you perform in order to answer these questions? And in which order? Which softwares will you use? Are there any time bottlenecks? If so, can you identify any analyses that will require longer times?
-
-What is the time frame for your project? Can you define some time checkpoints for when you should have finished certain analyses? When do you need to have finished running all the softwares so you can start to analyze the data?
-
-What types of data will you be handling? How much space do you need in order to store those data? (You might not know that in advance, but pay attention to this as you work and manage your available space!)
+What files are coming in and out from each step?
 
 (IGV for visualization and sanity checking of the genomes)
 
@@ -20,21 +16,15 @@ What types of data will you be handling? How much space do you need in order to 
 
    FastQC for Illumina reads
 
-   Canu for PacBio/MinION reads 
-
-2. Reads preprocessing for removing low quality base-calls and adapters
-
-   Trimmomatic (50 min/file) for Illumina reads (For only one reads set)
-
-3. Genome sequencing - DNA assembly
+2. Genome sequencing - DNA assembly
 
    1. Long PacBio RSII reads (Canu 4,5 h) are assembled. 
 
-   2. Assembly evaluation (Quast 15 min(/MUMmerplot 5 min/BCFtools 90 min))
+   2. Assembly evaluation (MUMmerplot 5 min (reference genome comparison) )
 
       The assembled contigs are corrected by aligning short Illumina reads (BWA).
 
-   3. Aligning the remaining (only chromosomal?) non-overlapping contigs (BLAST) to NCBI Genbank database to determine eventual order of the contigs based on similar organism's genome.
+   3. Aligning the remaining non-overlapping contigs (BLAST) to NCBI Genbank database to determine eventual order of the contigs based on similar organism's genome.
 
    4. Assembly of Illumina reads together with NanoPore (MinION) (SPAdes  assembler 2h)
 
@@ -44,32 +34,40 @@ What types of data will you be handling? How much space do you need in order to 
 
    6. Identifying possible base-calling and assembly errors by aligning short reads to assembled contigs from 3.1 and 3.4
 
-4. Annotation of the genome (Prokka 5 min) 
+3. Annotation of the genome
 
-   (Prokka combines both structural and functional annotation of prokaryotic genomes by predicting and identifying genetic elements encoded in the genome.)
+   Prokka (5 min) combines both structural and functional annotation of prokaryotic genomes by predicting and identifying genetic elements encoded in the genome.
 
-5. Produce a ML phylogenetic tree 
+   eggNOGmapper (functional annotation) 
 
-6. Find antibiotic resistance genes with ResFinder 	
+4. Synteny between one chosen genome 
 
-7. RNA-seq
+5. RNA-seq
 
-   1. Preprocessing of 100 bp paired end Illumina HiSeq 2500 reads 
-   2. Assembly of the transcriptome (Trinity) (Data-analysis /w Rockhopper is mentioned in the paper)
+  1. FastQC for reads quality control
 
-   ​
+  2. Preprocessing of 100 bp paired end Illumina HiSeq 2500 reads for removing low quality base-calls and adapters 
 
-   ​	
+     Trimmomatic (50 min/file) for Illumina reads (For RNA_raw_data) 
 
-   ​
+     fastq.gz ->	
 
-8. Alignment of the reads from transcriptome to the genome
+6. Alignment of the reads from transcriptome to the genome 
 
-9. Comparison of transcriptome in rich medium and in human serum
+   Mapping the RNA-seq reads with BWA to the reference genome
 
-10. Tn-seq
+7. Comparison of transcriptome in rich medium and in human heat-inactivated serum (Differential expression analysis)
 
-11. Gene Annotation
+   1. Read counting with HTSeq (Python package) i.e. how many reads map to different genomic features (i.e. genes) or to specific contigs. 
+   2. Comparing the amount of reads between transcriptome in rich medium and in human heat-inactivated serum using DESeq2 (R package included in Bioconductor)  
+
+8. (Tn-seq)
+
+9. (Produce a ML phylogenetic tree) 
+
+   . (Find antibiotic resistance genes with ResFinder) 	
+
+10. Gene Annotation
 
 ### Data organization
 
