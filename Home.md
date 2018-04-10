@@ -8,6 +8,8 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 ### Execution
 
+#### Basic analyses
+
 (IGV for visualization and sanity checking of the genomes)
 
 1. Reads quality control 
@@ -20,20 +22,18 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 2. Genome sequencing - DNA assembly
 
+   Input: fastq.gz
+   Output: fastq.gz
+
    1. Long PacBio RSII SMRT reads are assembled (Canu 4,5 h).
 
-      Input: fastq.gz
-      Output: fastq.gz
+   2. Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h)
 
-   2. Assembly evaluation (MUMmerplot 5 min (reference genome comparison))
-
-      The assembled contigs are corrected by aligning short Illumina reads (BWA).
+      (Note: 1 kmer size, don't use --careful option and error correction)
 
    3. Aligning the remaining non-overlapping contigs (BLAST) to NCBI Genbank database to determine eventual order of the contigs based on genome of a similar organism.
 
-   4. Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h)
-
-      (Note: 1 kmer size, don't use --careful option and error correction)
+   4. Evaluation of PacBio and Illumina&NanoPore assemblies (MUMmerplot 5 min (reference genome comparison))
 
    5. Identifying possible base-calling and assembly errors by aligning short reads to assembled contigs from 2.2 and 2.4
 
@@ -44,7 +44,7 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    1. Prokka (5 min) combines both structural and functional annotation of prokaryotic genomes by predicting and identifying genetic elements encoded in the genome.
    2. eggNOGmapper (functional annotation of already predicted sequences)
 
-4. Synteny comparison with a closely related genome 
+4. Synteny comparison with a closely related genome of E. faecalis
 
 5. RNA-seq
 
@@ -57,8 +57,6 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
      Trimmomatic (50 min/file) for Illumina reads (For RNA_raw_data) 
 
-     ​	
-
 6. Alignment of the reads from transcriptome to the genome 
 
    Mapping the RNA-seq reads with BWA to the reference genome
@@ -68,11 +66,16 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    1. Read counting with HTSeq (Python package) i.e. how many reads map to different genomic features (i.e. genes) or to specific contigs. 
    2. Comparing the amount of reads between transcriptome in rich medium and in human heat-inactivated serum using DESeq2 (R package included in Bioconductor)  
 
-8. (Tn-seq)
+#### Extra analyses
 
-9. (Produce a ML phylogenetic tree) 
-
-   . (Find antibiotic resistance genes with ResFinder) 	
+1. Identify essential genes for growth in human serum based on the Tn-Seq data-analysis.
+2. Produce a ML phylogenetic tree
+3. Evaluate antibiotic resistance potential by finding resistance genes with ResFinder
+4. Find SNPs by performing variant calling 
+5. Assembly evaluation with QUAST 
+6. Plasmid identification.
 
 ### Data organization
+
+
 
