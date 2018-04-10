@@ -57,9 +57,11 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
      Trimmomatic (50 min/file) for Illumina reads (For RNA_raw_data) 
 
+  3. FastQC for reads quality control in order to ascertain that the preprocessing was successful
+
 6. Alignment of the reads from transcriptome to the genome 
 
-   Mapping the RNA-seq reads with BWA to the reference genome
+   Mapping the RNA-seq reads with BWA to the reference genome (SAMTools)
 
 7. Comparison of transcriptome in rich medium and in human heat-inactivated serum (Differential expression analysis)
 
