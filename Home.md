@@ -53,11 +53,9 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
      Output: fastq.gz
    2. Preprocessing of 100 bp paired end Illumina HiSeq 2500 reads for removing low   quality base-calls and adapters 
      Trimmomatic (50 min/file) for Illumina reads (For RNA_raw_data) 
-
-  3. FastQC for reads quality control in order to ascertain that the preprocessing was successful
+   3. FastQC for reads quality control in order to ascertain that the preprocessing was successful
 
 6. Alignment of the reads from transcriptome to the genome 
-
    Mapping the RNA-seq reads with BWA to the reference genome (SAMTools) 
 
    Output: Linked to SAMTools in order to get compressed BAM file
