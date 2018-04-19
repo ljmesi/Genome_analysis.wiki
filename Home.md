@@ -87,6 +87,8 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 ### Data organization
 
-
 <a name="footnote1">[1]</a>: https://snakemake.readthedocs.io/en/stable/ 
 (Not sure if this is feasible in the timeframe allocated to this course. )
+
+
+
