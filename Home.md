@@ -131,13 +131,15 @@ The resulting analysis yielded following issues in the raw data:
 
 
 
-### 21/2 2018
+### 21/4 2018
 
 #### Running genome assembly for PacBio data
 
-The shell script used for it is [pacbio_assembly.sh][1].
+The shell script used for this was [pacbio_assembly.sh][1].
 
 [1]: https://github.com/ljmesi/Genome_analysis/commit/c6cd0d61a00897bd398ab8895dc224f45aabd86f#diff-13f1324772679a9ca8d184f588204561	"pacbio_assembly.sh"
+
+### 25/4 2018
 
 
 
