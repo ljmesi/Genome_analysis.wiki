@@ -17,19 +17,19 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    Input: fastq.gz
    Output: fastq.gz
 
-   1. FastQC for Illumina reads. Remove parts of reads with low quality or adapters still present on the reads.
+   1. FastQC for Illumina reads. Remove parts of reads with low quality or adapters still present on the reads. [ ]
    2. Preprocessing of Illumina HiSeq 2500 reads for removing low quality base-calls and adapters 
       Trimmomatic (50 min/file) for Illumina reads
-   3. Redo FastQC in order to ascertain that the problems previously present have been solved.
+   3. Redo FastQC in order to ascertain that the problems previously present have been solved. 
 
 2. Genome sequencing - DNA assembly
 
    Input: fastq.gz
    Output: fastq.gz
 
-   1. Long PacBio RSII SMRT reads are assembled (Canu 4,5 h).
+   1. Long PacBio RSII SMRT reads are assembled (Canu 4,5 h). 
 
-   2. Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h)
+   2. Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h) 
 
       (Note: 1 kmer size, don't use --careful option and error correction)
 
@@ -87,6 +87,8 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 ### Data organization
 
+
+
 <a name="footnote1">[1]</a>: https://snakemake.readthedocs.io/en/stable/ 
 (Not sure if this is feasible in the timeframe allocated to this course. )
 
@@ -141,5 +143,5 @@ The shell script used for this was [pacbio_assembly.sh][1].
 
 ### 25/4 2018
 
-
+#### Running genome assembly for Illumina and Oxford Nanopore (Minion) reads
 
