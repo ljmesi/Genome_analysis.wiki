@@ -10,8 +10,6 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 #### Basic analyses
 
-(IGV for visualization and sanity checking of the genomes)
-
 1. ##### Reads quality control 
 
    Input: fastq.gz
@@ -27,11 +25,13 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    Input: fastq.gz
    Output: fastq.gz
 
+   (IGV for visualization and sanity checking of the genomes)
+
 - [ ] Long PacBio RSII SMRT reads are assembled (Canu 4,5 h). 
 
 - [ ] Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h) 
 
-      (Note: 1 kmer size, don't use --careful option and error correction)
+  (Note: 1 kmer size, don't use --careful option and error correction)
 
 - [ ] Aligning the remaining non-overlapping contigs (BLAST) to NCBI Genbank database to determine eventual order of the contigs based on genome of a similar organism.
 
