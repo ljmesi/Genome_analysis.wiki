@@ -15,10 +15,10 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    Input: fastq.gz
    Output: fastq.gz
 
-- [ ] FastQC for Illumina reads. Remove parts of reads with low quality or adapters still present on the reads. 
+- [x] FastQC for Illumina reads. Remove parts of reads with low quality or adapters still present on the reads. 
 - [ ] Preprocessing of Illumina HiSeq 2500 reads for removing low quality base-calls and adapters 
       Trimmomatic (50 min/file) for Illumina reads
-- [ ] Redo FastQC in order to ascertain that the problems previously present have been solved. 
+- [ ] Redo FastQC in order to ascertain that the eventual problems previously present have been solved. 
 
 2. ##### Genome sequencing - DNA assembly
 
@@ -27,7 +27,7 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
    (IGV for visualization and sanity checking of the genomes)
 
-- [ ] Long PacBio RSII SMRT reads are assembled (Canu 4,5 h). 
+- [x] Long PacBio RSII SMRT reads are assembled (Canu 4,5 h). 
 
 - [ ] Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h) 
 
@@ -48,7 +48,7 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 5. ##### RNA-seq
 
-- [ ] FastQC for reads quality control
+- [x] FastQC for reads quality control
 
    Input: fastq.gz 
    Output: fastq.gz
@@ -146,6 +146,10 @@ The shell script used for this was [pacbio_assembly.sh][1].
 [1]: https://github.com/ljmesi/Genome_analysis/commit/c6cd0d61a00897bd398ab8895dc224f45aabd86f#diff-13f1324772679a9ca8d184f588204561	"pacbio_assembly.sh"
 
 ### 25/4 2018
+
+#### Running quality control on raw Illumina DNA data
+
+
 
 #### Running genome assembly for Illumina and Oxford Nanopore (Minion) reads
 
