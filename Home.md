@@ -90,5 +90,54 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 <a name="footnote1">[1]</a>: https://snakemake.readthedocs.io/en/stable/ 
 (Not sure if this is feasible in the timeframe allocated to this course. )
 
+## Reporting
+
+### 19/4 2018
+
+#### Symbolic links
+
+Made symbolic links to subreads from PacBio. They were named: 
+
+PacBio_subread_1.fastq.gz
+PacBio_subread_2.fastq.gz
+PacBio_subread_3.fastq.gz
+PacBio_subread_4.fastq.gz
+PacBio_subread_5.fastq.gz
+PacBio_subread_6.fastq.gz
+
+Made also symbolic links to RNA-seq raw data from Serum replicate 1 forward and reverse strands named:
+
+RNA-Seq_Serum_replicate_1_forward.fastq.gz
+RNA-Seq_Serum_replicate_1_reverse.fastq.gz
+
+#### Running quality control on RNA-seq raw data
+
+The RNA-seq quality control was performed by logging in to a working node:
+
+```bash
+salloc -A g2018003 -p core -n 2 -t 02:30:00 --reservation=g2018003_6
+```
+
+and then performing the actual analysis with FastQC:
+
+```shell
+module load bioinfo-tools 
+module load FastQC
+fastqc ./RNA-Seq_Serum_replicate_1_forward.fastq.gz 
+fastqc ./RNA-Seq_Serum_replicate_1_forward.fastq.gz
+```
+
+The resulting analysis yielded following issues in the raw data:
+
+
+
+### 21/2 2018
+
+#### Running genome assembly for PacBio data
+
+The shell script used for it is [pacbio_assembly.sh][1].
+
+[1]: https://github.com/ljmesi/Genome_analysis/commit/c6cd0d61a00897bd398ab8895dc224f45aabd86f#diff-13f1324772679a9ca8d184f588204561	"pacbio_assembly.sh"
+
 
 
