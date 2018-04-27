@@ -29,7 +29,7 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 - [x] Long PacBio RSII SMRT reads are assembled (Canu 4,5 h). 
 
-- [ ] Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h) 
+- [x] Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h) 
 
   (Note: 1 kmer size, don't use --careful option and error correction)
 
@@ -149,7 +149,19 @@ The shell script used for this was [pacbio_assembly.sh][1].
 
 #### Running quality control on raw Illumina DNA data
 
+The procedure was similar to the previous quality control. It was run on a working node in commandline:
 
+```
+module load bioinfo-tools 
+module load FastQC
+fastqc WGS_forward.fq.gz 
+fastqc WGS_reverse.fq.gz
+```
+
+### 27/4 2018
 
 #### Running genome assembly for Illumina and Oxford Nanopore (Minion) reads
 
+The following sbatch script was run in spades to carry out the genome assembly:  [illumina_nanopore_assembly.sh][2].
+
+[2]: 	"illumina_nanopore.sh"
