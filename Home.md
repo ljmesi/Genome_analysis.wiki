@@ -15,10 +15,10 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    Input: fastq.gz
    Output: fastq.gz
 
-- [x] FastQC for Illumina reads. Remove parts of reads with low quality or adapters still present on the reads. 
-- [ ] Preprocessing of Illumina HiSeq 2500 reads for removing low quality base-calls and adapters 
-      Trimmomatic (50 min/file) for Illumina reads
-- [ ] Redo FastQC in order to ascertain that the eventual problems previously present have been solved. 
+- [x] FastQC for Illumina reads. (Remove parts of reads with low quality or adapters still present on the reads. ) The following steps were redundant because the data was already clean.
+- [x] (Preprocessing of Illumina HiSeq 2500 reads for removing low quality base-calls and adapters 
+      Trimmomatic (50 min/file) for Illumina reads) 
+- [x] (Redo FastQC in order to ascertain that the eventual problems previously present have been solved.)
 
 2. ##### Genome sequencing - DNA assembly
 
@@ -28,10 +28,6 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    (IGV for visualization and sanity checking of the genomes)
 
 - [x] Long PacBio RSII SMRT reads are assembled (Canu 4,5 h). 
-
-- [x] Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h) 
-
-  (Note: 1 kmer size, don't use --careful option and error correction)
 
 - [ ] Aligning the remaining non-overlapping contigs (BLAST) to NCBI Genbank database to determine eventual order of the contigs based on genome of a similar organism.
 
@@ -73,6 +69,10 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 #### Extra analyses
 
 - [ ] Identify essential genes for growth in human serum based on the Tn-Seq data-analysis.
+
+- [x] Assembly of Illumina reads together with NanoPore (MinION) (SPAdes assembler 2h) 
+
+  (Note: 1 kmer size, don't use --careful option and error correction)
 
 - [ ] Produce a ML phylogenetic tree
 
@@ -160,8 +160,15 @@ fastqc WGS_reverse.fq.gz
 
 ### 27/4 2018
 
-#### Running genome assembly for Illumina and Oxford Nanopore (Minion) reads
+#### Running genome assembly for Illumina and Oxford NanoPore (Minion) reads
 
 The following sbatch script was run in spades to carry out the genome assembly:  [illumina_nanopore_assembly.sh][2].
 
-[2]: 	https://github.com/ljmesi/Genome_analysis/commit/b84556f5ec26606105f1a7d4b6b2b818ead743f5 "illumina_nanopore.sh"
+[2]: 	https://github.com/ljmesi/Genome_analysis/blob/3b0d76ce553290276317aa46136338df4aaf2fe2/code/illumina_nanopore_assembly.sh "illumina_nanopore.sh"
+
+#### Preprocessing the RNA-Seq raw data
+
+As FastQC tends to yield skewed results with RNA-Seq data Trimmomatic 0.36 was run with default parameter values and ILLUMINACLIP with default values. The sbatch script for 
+ [running it was rna-seq-trim_1.sh][3].
+
+[3]: 	https://github.com/ljmesi/Genome_analysis/blob/3b0d76ce553290276317aa46136338df4aaf2fe2/code/rna-seq-trim_1.sh "rna-seg-trim_1.sh"
