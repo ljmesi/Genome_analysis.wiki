@@ -164,4 +164,4 @@ fastqc WGS_reverse.fq.gz
 
 The following sbatch script was run in spades to carry out the genome assembly:  [illumina_nanopore_assembly.sh][2].
 
-[2]: 	https://github.com/ljmesi/Genome_analysis/commit/9f3236fd5880583307c92368be82195410d5e853 "illumina_nanopore.sh"
+[2]: 	https://github.com/ljmesi/Genome_analysis/commit/b84556f5ec26606105f1a7d4b6b2b818ead743f5 "illumina_nanopore.sh"
