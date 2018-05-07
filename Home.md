@@ -164,11 +164,10 @@ fastqc WGS_reverse.fq.gz
 
 The following sbatch script was run in spades to carry out the genome assembly:  [illumina_nanopore_assembly.sh][2].
 
-[2]: 	https://github.com/ljmesi/Genome_analysis/blob/3b0d76ce553290276317aa46136338df4aaf2fe2/code/illumina_nanopore_assembly.sh "illumina_nanopore.sh"
+[2]: 	https://github.com/ljmesi/Genome_analysis/commit/29c81a68f370a211df84ddf484c36979afe22732#diff-cceff6b69f0aab3ee20bcc8a9392a412 "illumina_nanopore.sh"
 
 #### Preprocessing the RNA-Seq raw data
 
-As FastQC tends to yield skewed results with RNA-Seq data Trimmomatic 0.36 was run with default parameter values and ILLUMINACLIP with default values. The sbatch script for 
- [running it was rna-seq-trim_1.sh][3].
+As FastQC tends to yield skewed results with RNA-Seq data Trimmomatic 0.36 was run with default parameter values and ILLUMINACLIP with default values. The sbatch script for running it was [rna-seq-trim_1.sh][3].
 
-[3]: 	https://github.com/ljmesi/Genome_analysis/blob/3b0d76ce553290276317aa46136338df4aaf2fe2/code/rna-seq-trim_1.sh "rna-seg-trim_1.sh"
+[3]: 	https://github.com/ljmesi/Genome_analysis/commit/e8e8c4b5f2a26ca67be6a8bab9e91c1b01acbecf#diff-e8a159dd2bcfff3e176fc8b8200f80e0 "rna-seg-trim_1.sh"
