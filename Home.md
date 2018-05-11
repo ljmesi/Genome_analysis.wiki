@@ -162,7 +162,7 @@ fastqc WGS_forward.fq.gz
 fastqc WGS_reverse.fq.gz
 ```
 
-The results on [forward](http://htmlpreview.github.io/?http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_forward_fastqc.html) and [reverse](http://htmlpreview.github.io/?http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_reverse_fastqc.html) Illumina data showed that no pre-processing was necessary
+The results on [forward](htmlpreview.github.io/?http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_forward_fastqc.html) and [reverse](htmlpreview.github.io/?http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_reverse_fastqc.html) Illumina data showed that no pre-processing was necessary
 
 ### 27/4 2018
 
