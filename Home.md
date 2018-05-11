@@ -133,7 +133,7 @@ fastqc ./RNA-Seq_Serum_replicate_1_forward.fastq.gz
 fastqc ./RNA-Seq_Serum_replicate_1_reverse.fastq.gz
 ```
 
-The resulting analysis from [forward](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_forward_fastqc.html) and [reverse](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_reverse_fastqc.html) reads brought up following issues in the raw data:
+The resulting analysis from [forward](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_forward_fastqc.html) and [reverse](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_reverse_fastqc.html) reads brought up following issues in the raw data:
 
 
 
@@ -162,7 +162,7 @@ fastqc WGS_forward.fq.gz
 fastqc WGS_reverse.fq.gz
 ```
 
-The results on [forward](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_forward_fastqc.html) and [reverse](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_reverse_fastqc.html) Illumina data showed that no pre-processing was necessary
+The results on [forward](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_forward_fastqc.html) and [reverse](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_reverse_fastqc.html) Illumina data showed that no pre-processing was necessary
 
 ### 27/4 2018
 
