@@ -49,7 +49,7 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
    Input: fastq.gz 
    Output: fastq.gz
 
-- [ ] Preprocessing of 100 bp paired end Illumina HiSeq 2500 reads for removing low  quality base-calls and adapters 
+- [x] Preprocessing of 100 bp paired end Illumina HiSeq 2500 reads for removing low  quality base-calls and adapters 
 
    Trimmomatic (50 min/file) for Illumina reads (For RNA_raw_data) 
 
@@ -59,7 +59,7 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 - [ ] Mapping the RNA-seq reads with BWA to the reference genome (SAMTools) 
 
-     Output: Linked to SAMTools in order to get compressed BAM file
+ Output: Linked to SAMTools in order to get compressed BAM file
 
 7. ##### Comparison of transcriptome in rich medium and in human heat-inactivated serum (Differential expression analysis)
 
@@ -130,10 +130,14 @@ and then performing the actual analysis with FastQC:
 module load bioinfo-tools 
 module load FastQC
 fastqc ./RNA-Seq_Serum_replicate_1_forward.fastq.gz 
-fastqc ./RNA-Seq_Serum_replicate_1_forward.fastq.gz
+fastqc ./RNA-Seq_Serum_replicate_1_reverse.fastq.gz
 ```
 
-The resulting analysis yielded following issues in the raw data:
+The resulting analysis from [forward](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_forward_fastqc.html) and [reverse](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_reverse_fastqc.html) reads brought up following issues in the raw data:
+
+
+
+
 
 
 
@@ -158,7 +162,7 @@ fastqc WGS_forward.fq.gz
 fastqc WGS_reverse.fq.gz
 ```
 
-As a result 
+The results on [forward](http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_forward_fastqc.html) and [reverse](http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_reverse_fastqc.html) Illumina data showed that no pre-processing was necessary
 
 ### 27/4 2018
 
