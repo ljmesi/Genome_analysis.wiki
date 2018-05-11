@@ -162,7 +162,7 @@ fastqc WGS_forward.fq.gz
 fastqc WGS_reverse.fq.gz
 ```
 
-The results on [forward](htmlpreview.github.io/?http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_forward_fastqc.html) and [reverse](htmlpreview.github.io/?http://htmlpreview.github.io/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/DNA_raw_data/WGS_reverse_fastqc.html) Illumina data showed that no pre-processing was necessary
+The results on [forward](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_forward_fastqc.html) and [reverse](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_before_trimming/RNA-Seq_Serum_replicate_1_reverse_fastqc.html) Illumina data showed that no pre-processing was necessary
 
 ### 27/4 2018
 
@@ -180,7 +180,7 @@ As FastQC tends to yield skewed results with RNA-Seq data Trimmomatic 0.36 was r
 
 ### 9/5 2018
 
-#### Running a new quality check of Trimmomatic 0.36 preprocessed RNA-Seq raw data with FastQC 
+#### Running a new quality check on Trimmomatic 0.36 preprocessed RNA-Seq raw data with FastQC 
 
 ```
 fastqc RNA-Seq_trim_paired_1.fg.gz 
@@ -189,7 +189,7 @@ fastqc RNA-Seq_trim_unpaired_1.fg.gz
 fastqc RNA-Seq_trim_unpaired_2.fg.gz 
 ```
 
-As a result some of the issues detected in the previous quality check were corrected. 
+As a result some of the issues detected in the previous quality check were corrected as can be seen in the reads in which remained both [forward](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_after_trimming/RNA-Seq_trim_paired_1.fg_fastqc.html) and [reverse](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_after_trimming/RNA-Seq_trim_paired_2.fg_fastqc.html) reads survived the processing and the unpaired ones in which only the [forward](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_after_trimming/RNA-Seq_trim_unpaired_1.fg_fastqc.html) or the [reverse](http://htmlpreview.github.com/?https://github.com/ljmesi/Genome_analysis/blob/master/analyses/01_quality_control/RNA_raw_data/RNA-Seq_after_trimming/RNA-Seq_trim_unpaired_2.fg_fastqc.html) read survived. 
 
 #### Running assembly evaluation with MUMmer/3.9.4alpha and Mummerplot
 
