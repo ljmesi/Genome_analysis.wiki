@@ -88,25 +88,7 @@ The aim of the project is to duplicate certain parts of the paper by Zhang et. a
 
 ### Data organization
 
-+-- analyses
-|   +-- 01_quality_control
-|   +-- 02_preprocessing
-|   +-- 03_genome_assembly
-|   +-- 04_annotation
-|   +-- 05_rna_seq
-|   +-- 06_synteny
-+-- code
-|   +-- RNA-seq_reads_mapping
-|   +-- Slurms
-|   +-- bwa_assembly_correction.sh
-|   +-- bwa_rna_seq_reads_mapping1.sh
-|   +-- ...
-+-- data
-|   +-- DNA
-|   +-- metadata.ods
-|   +-- RNA
-+-- LICENSE
-+-- README.md
+![dataorganisation3](/home/john/Desktop/dataorganisation3.png)
 
 <a name="footnote1">[1]</a>: https://snakemake.readthedocs.io/en/stable/ 
 (Not sure if this is feasible in the timeframe allocated to this course. )
@@ -204,11 +186,11 @@ As a result some of the issues detected in the previous quality check were corre
 
 The sbatch script [mummerplot_assembly_only_chromosomal.sh](https://github.com/ljmesi/Genome_analysis/blob/master/code/mummerplot_assembly_only_chromosomal.sh) was utilised for evaluating the assembly of PacBio reads.  In the script the query sequence is only the chromosome. This graph was produced by the script.
 
-![mummerplot_assembly_only_chromosomal](/home/john/pCloudDrive/Opiskelu/Genomianalyysi/Genome_analysis/analyses/03_genome_assembly/PacBio_assembly_evaluation/Mummer/mummerplot_assembly_only_chromosomal.png)
+![mummerplot_assembly_only_chromosomal.png](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/03_genome_assembly/PacBio_assembly_evaluation/Mummer/mummerplot_assembly_only_chromosomal.png?raw=true)
 
 Figure 1. Here we can see that only short sequences in the reverse strand matched with the [reference genome](https://www.ebi.ac.uk/ena/data/view/CP014529).
 
-### 14/9 2018
+### 14/5 2018
 
 #### Correcting assembled PacBio contigs with Illumina reads using BWA (version 0.7.17) 
 
@@ -222,11 +204,7 @@ samtools sort -T tmp -o aln-pb.sorted.bam aln-pb.bam
 samtools index aln-pb.sorted.bam
 ```
 
-#### Assembly correction with BWA 
-
-The reads from Canu were corrected with [this script](https://github.com/ljmesi/Genome_analysis/blob/master/code/bwa_assembly_correction.sh).
-
-### 16/9 2018
+### 16/5 2018
 
 #### Re-Assembly with pilon  
 
@@ -236,24 +214,30 @@ The corrected Canu reads were assembled into a genome with [pilon script](https:
 
  For evaluating the corrected PacBio [contigs quast_PacBio_corrected_Illumina.sh](https://github.com/ljmesi/Genome_analysis/blob/master/code/quast_PacBio_corrected_Illumina.sh) was run. The resulting quality report in figure 2 showed that the new assembly (denoted by pilon.fasta) was superior to the canu assembly in most parameters. 
 
-![corrected_assembly_evaluation](/home/john/pCloudDrive/Opiskelu/Genomianalyysi/Genome_analysis/analyses/03_genome_assembly/PacBio_corrected_Illumina_evaluation/Quast_1/corrected_assembly_evaluation.png)
+![quast.png](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/03_genome_assembly/PacBio_corrected_Illumina_evaluation/Quast_2/quast.png?raw=true)
 
-Figure 2.
+Figure 2. Quast analysis summary of with Illumina reads corrected PacBio assembly. We can see that the new corrected assembly is superior to the assembly produced by Canu. 
+
+In addition Mummer and mummerplot [script](https://github.com/ljmesi/Genome_analysis/blob/master/code/mummerplot_corrected_assembly_only_chromosomal.sh) was run on the assembled chromosome. Figure 3 resulted from the run.
+
+![matches_assembly_corrected_only_chromosomal.png](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/03_genome_assembly/PacBio_corrected_Illumina_evaluation/Mummer/matches_assembly_corrected_only_chromosomal.png?raw=true)
+
+
 
 #### Synteny of E. Faecium, E. Casseliflavus and E. Faecalis 
 
-Synteny was performed by first aligning one by one E. Faecium chromosomal genome to E. Faecalis and E. Casseliflavus after which the full Genbank genome files of [E. Faecalis](https://www.ncbi.nlm.nih.gov/genome/808) and [E. Casseliflavus](https://www.ncbi.nlm.nih.gov/nuccore/NC_020995.1) were uploaded with the alignments produced by CLI BLASTn in the previous stage.   
+Synteny was performed by first aligning one by one E. Faecium chromosomal genome to E. Faecalis and E. Casseliflavus after which the full Genbank genome files of [E. Faecalis](https://www.ncbi.nlm.nih.gov/nuccore/NC_004668.1) and [E. Casseliflavus](https://www.ncbi.nlm.nih.gov/nuccore/NC_020995.1) were uploaded with the alignments produced by CLI BLASTn in the previous stage.   
 
 ```bash
 formatdb -i efaecium_assemble_genome_chromosome.fasta -p F
-blastall -i Enterococcus_casseliflavus_ec20.fasta -d efaecium_assemble_genome_chromosome.fasta -o alignment_efaecium_e_casseliflavus_e20 -p blastn -m 8
+blastall -i Enterococcus_casseliflavus_ec20.fasta -d pilon.fasta -o alignment_efaecium_e_casseliflavus_e20 -p blastn -m 8
 
-blastall -i Enterococcus_faecalis_V583_ref_genome.fna -d efaecium_assemble_genome_chromosome.fasta -o alignment_efaecium_e_faecalis_v583 -p blastn -m 8
+blastall -i Enterococcus_faecalis_V583_ref_genome.fna -d pilon.fasta -o alignment_efaecium_e_faecalis_v583 -p blastn -m 8
 ```
 
 The resulting synteny is depicted in Figure 3.
 
-![act](/home/john/pCloudDrive/Opiskelu/Genomianalyysi/Genome_analysis/analyses/06_synteny/act.png)
+![act.png](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/06_synteny/v1/act.png?raw=true)
 
 Figure 3. The synteny between E Casseliflavus (above), E. Faecium (middle) and E. Faecalis (below).
 
@@ -271,13 +255,13 @@ The RNA-seq reads were mapped to the assembled genome with BWA/0.7.17 and then s
 
 #### RNA-seq replicates reads listing by genes
 
-The RNA-seq replicates from both BHI and Human Serum were listed by genes with [htseq 0.9.1](https://github.com/ljmesi/Genome_analysis/blob/master/code/htseq.sh) . This resulted in following [reads counts](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/05_rna_seq/counts.file). 
+The RNA-seq replicates from both BHI and Human Serum were listed by genes with [htseq 0.9.1](https://github.com/ljmesi/Genome_analysis/blob/master/code/htseq.sh). This resulted in following [reads counts](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/05_rna_seq/counts.file). 
 
 #### RNA-seq reads differential expression analysis
 
 Differential expression analysis between the two conditions for bacteria: BHI and Human Serum was performed with a [script](https://github.com/ljmesi/Genome_analysis/blob/master/code/deseq2.r) utilising deseq2 R-package. Figure 4 illustrates the 20 most differentially expressed genes (with their gene ID:s).
 
-![diff_exp_heatmap](/home/john/pCloudDrive/Opiskelu/Genomianalyysi/Genome_analysis/analyses/05_rna_seq/diff_exp_heatmap.png)
+![diff_exp_15.png](https://github.com/ljmesi/Genome_analysis/blob/master/analyses/05_rna_seq/diff_exp_15.png?raw=true)
 
 Figure 4. 20 most differentially expressed genes in BHI and human blood serum. Column Serum_Replicate_3 was dropped because it contained only zeros. 
 
